@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f3ef;
+  --color-paper-deep: #e6e4de;
+  --color-ink: #121212;
+  --color-ink-soft: #55534e;
+  --color-mint: #4ade9a;
+
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Number fields: no up/down spinner buttons. */
+input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Room for side-by-side layouts: tablets and up, and phones held sideways. */
+@custom-variant wide {
+  @media (min-width: 768px), (orientation: landscape) and (min-width: 560px) {
+    @slot;
+  }
+}
+/* Short screens (phones held sideways): compact headers so the content keeps its height. */
+@custom-variant short {
+  @media (max-height: 520px) {
+    @slot;
+  }
+}
