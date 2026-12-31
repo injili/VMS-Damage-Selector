@@ -54,7 +54,7 @@ export default function Home({ initialSelectedId = null, onContinue }: HomeProps
                   isSelected ? 'bg-ink text-paper' : 'bg-paper',
                 ].join(' ')}
               >
-                <div className="flex items-start justify-between font-mono text-[10px] sm:text-xs">
+                <div className="flex w-full items-start justify-between font-mono text-[10px] sm:text-xs">
                   <span className={isSelected ? 'text-mint' : 'text-ink-soft'}>
                     {String(index + 1).padStart(2, '0')}
                   </span>
